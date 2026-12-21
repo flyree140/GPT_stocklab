@@ -1,17 +1,17 @@
 {
   "version": "19.3.2",
   "as_of": "2026-12-21",
-  "cutoff": "2026-12-21T01:45:59.366456+08:00",
-  "created_at": "2026-12-21T01:46:07.441186+08:00",
-  "source_snapshot_sha256": "418a3e15cbede3c19b3580bf3e460fd93405e8c85ab9c90f1bacef7de01e8a68",
-  "source_file_sha256": "7efdee301ff7f48d4a76f5ef7b6746165389622706c43f8e6783d89a1077c65f",
+  "cutoff": "2026-12-21T13:54:41.833554+08:00",
+  "created_at": "2026-12-21T13:54:59.117009+08:00",
+  "source_snapshot_sha256": "e172701e33526b806f7415bce6444cd5cd00eb25015efc3db119ba04a0432081",
+  "source_file_sha256": "e1bc054c2e08ffbc6ce34a68bc36d62563ceb78526bc6fbfd97bf3a73732fad9",
   "demo": false,
   "model_status": {
     "enabled_requested": false,
     "adapter_repo": "",
     "adapter_revision": "",
     "mode": "shadow_only",
-    "selection_offset": 12,
+    "selection_offset": 18,
     "daily_max_attempts": 12,
     "per_run_max_attempts": 6,
     "attempts_this_run": 0,
@@ -26,9 +26,9 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 18,
+        "matched_sessions": 17,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
@@ -46,7 +46,7 @@
           "label": "新聞與公司政策",
           "status": "partial",
           "values": {
-            "events": 21,
+            "events": 22,
             "verified_events": 0
           },
           "missing": [],
@@ -68,31 +68,31 @@
           "status": "partial",
           "values": {
             "eps_ttm": 97.47,
-            "pe": 21.80158,
-            "pb": 7.874687,
+            "pe": 22.519749,
+            "pb": 8.1340885,
             "roe_pct": 41.86
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:40.468300+08:00",
+              "available_at": "2026-12-21T13:53:55.273764+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:40.468300+08:00",
+              "available_at": "2026-12-21T13:53:55.273764+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:40.468300+08:00",
+              "available_at": "2026-12-21T13:53:55.273764+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:40.468300+08:00",
+              "available_at": "2026-12-21T13:53:55.273764+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -113,7 +113,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 2057.0,
             "ma20": 2148.75,
@@ -135,7 +135,12 @@
             "return20_pct": 6.25
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -201,14 +206,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -243,31 +248,31 @@
           "status": "partial",
           "values": {
             "eps_ttm": 16.42,
-            "pe": 13.550548,
-            "pb": 1.581806,
+            "pe": 13.885506,
+            "pb": 1.6209068,
             "roe_pct": 13.494
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:41.162619+08:00",
+              "available_at": "2026-12-21T13:53:56.074100+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:41.162619+08:00",
+              "available_at": "2026-12-21T13:53:56.074100+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:41.162619+08:00",
+              "available_at": "2026-12-21T13:53:56.074100+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:41.162619+08:00",
+              "available_at": "2026-12-21T13:53:56.074100+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -288,7 +293,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 518,
+          "bar_count": 517,
           "values": {
             "ma5": 213.1,
             "ma20": 216.725,
@@ -310,7 +315,12 @@
             "return20_pct": 5.952380952380953
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -376,14 +386,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -418,31 +428,31 @@
           "status": "partial",
           "values": {
             "eps_ttm": 62.2,
-            "pe": 58.360126,
-            "pb": 12.456719,
+            "pe": 61.57556,
+            "pb": 13.14304,
             "roe_pct": 22.211
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:41.847066+08:00",
+              "available_at": "2026-12-21T13:53:56.846195+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:41.847066+08:00",
+              "available_at": "2026-12-21T13:53:56.846195+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:41.847066+08:00",
+              "available_at": "2026-12-21T13:53:56.846195+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:41.847066+08:00",
+              "available_at": "2026-12-21T13:53:56.846195+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -463,7 +473,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 3511.0,
             "ma20": 3731.5,
@@ -485,7 +495,12 @@
             "return20_pct": 8.358208955223878
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -551,14 +566,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -571,7 +586,7 @@
           "label": "新聞與公司政策",
           "status": "partial",
           "values": {
-            "events": 21,
+            "events": 20,
             "verified_events": 0
           },
           "missing": [],
@@ -593,31 +608,31 @@
           "status": "partial",
           "values": {
             "eps_ttm": 22.06,
-            "pe": 12.7379875,
-            "pb": 3.3471506,
+            "pe": 12.941977,
+            "pb": 3.4007528,
             "roe_pct": 34.754002
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:42.593330+08:00",
+              "available_at": "2026-12-21T13:53:57.700924+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:42.593330+08:00",
+              "available_at": "2026-12-21T13:53:57.700924+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:42.593330+08:00",
+              "available_at": "2026-12-21T13:53:57.700924+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:42.593330+08:00",
+              "available_at": "2026-12-21T13:53:57.700924+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -638,7 +653,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 267.8,
             "ma20": 270.025,
@@ -660,7 +675,12 @@
             "return20_pct": 11.507936507936511
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -726,14 +746,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -746,7 +766,7 @@
           "label": "新聞與公司政策",
           "status": "partial",
           "values": {
-            "events": 21,
+            "events": 20,
             "verified_events": 0
           },
           "missing": [],
@@ -768,31 +788,31 @@
           "status": "partial",
           "values": {
             "eps_ttm": 33.24,
-            "pe": 31.588446,
-            "pb": 8.571499,
+            "pe": 33.3935,
+            "pb": 9.061298,
             "roe_pct": 28.527
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:43.330832+08:00",
+              "available_at": "2026-12-21T13:53:58.663700+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:43.330832+08:00",
+              "available_at": "2026-12-21T13:53:58.663700+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:43.330832+08:00",
+              "available_at": "2026-12-21T13:53:58.663700+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:43.330832+08:00",
+              "available_at": "2026-12-21T13:53:58.663700+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -813,7 +833,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 983.0,
             "ma20": 1068.75,
@@ -835,7 +855,12 @@
             "return20_pct": 16.666666666666675
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -901,14 +926,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -949,25 +974,25 @@
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:44.010256+08:00",
+              "available_at": "2026-12-21T13:53:59.555664+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:44.010256+08:00",
+              "available_at": "2026-12-21T13:53:59.555664+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:44.010256+08:00",
+              "available_at": "2026-12-21T13:53:59.555664+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:44.010256+08:00",
+              "available_at": "2026-12-21T13:53:59.555664+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -988,7 +1013,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 171.7,
             "ma20": 166.35,
@@ -1010,7 +1035,12 @@
             "return20_pct": 6.153846153846154
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -1076,14 +1106,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -1117,32 +1147,32 @@
           "label": "基本・財務・估值",
           "status": "partial",
           "values": {
-            "eps_ttm": 10.7,
-            "pe": 12.009346,
-            "pb": 1.358552,
+            "eps_ttm": 8.01,
+            "pe": 16.16729,
+            "pb": 1.3691244,
             "roe_pct": 15.553
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:44.692381+08:00",
+              "available_at": "2026-12-21T13:54:00.364400+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:44.692381+08:00",
+              "available_at": "2026-12-21T13:54:00.364400+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:44.692381+08:00",
+              "available_at": "2026-12-21T13:54:00.364400+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:44.692381+08:00",
+              "available_at": "2026-12-21T13:54:00.364400+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -1163,7 +1193,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 123.9,
             "ma20": 130.3,
@@ -1185,7 +1215,12 @@
             "return20_pct": -5.860805860805862
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -1251,14 +1286,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -1271,7 +1306,7 @@
           "label": "新聞與公司政策",
           "status": "partial",
           "values": {
-            "events": 19,
+            "events": 22,
             "verified_events": 0
           },
           "missing": [],
@@ -1292,32 +1327,32 @@
           "label": "基本・財務・估值",
           "status": "partial",
           "values": {
-            "eps_ttm": 6.57,
-            "pe": 14.337898,
-            "pb": 1.2464933,
+            "eps_ttm": 8.89,
+            "pe": 10.854893,
+            "pb": 1.2601694,
             "roe_pct": 12.992999999999999
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:45.408638+08:00",
+              "available_at": "2026-12-21T13:54:01.150364+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:45.408638+08:00",
+              "available_at": "2026-12-21T13:54:01.150364+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:45.408638+08:00",
+              "available_at": "2026-12-21T13:54:01.150364+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:45.408638+08:00",
+              "available_at": "2026-12-21T13:54:01.150364+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -1338,7 +1373,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 92.71999969482422,
             "ma20": 97.4599998474121,
@@ -1360,7 +1395,12 @@
             "return20_pct": -2.7863823891846162
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -1426,14 +1466,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -1467,32 +1507,32 @@
           "label": "基本・財務・估值",
           "status": "partial",
           "values": {
-            "eps_ttm": 4.06,
-            "pe": 13.004926,
-            "pb": 1.4852321,
+            "eps_ttm": 4.17,
+            "pe": 13.261391,
+            "pb": 1.5555556,
             "roe_pct": 16.273001
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:46.123387+08:00",
+              "available_at": "2026-12-21T13:54:01.933722+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:46.123387+08:00",
+              "available_at": "2026-12-21T13:54:01.933722+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:46.123387+08:00",
+              "available_at": "2026-12-21T13:54:01.933722+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:46.123387+08:00",
+              "available_at": "2026-12-21T13:54:01.933722+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -1513,7 +1553,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 54.89999923706055,
             "ma20": 62.22999992370605,
@@ -1535,7 +1575,12 @@
             "return20_pct": -22.35294229844037
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -1601,14 +1646,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -1621,7 +1666,7 @@
           "label": "新聞與公司政策",
           "status": "partial",
           "values": {
-            "events": 17,
+            "events": 19,
             "verified_events": 0
           },
           "missing": [],
@@ -1643,31 +1688,31 @@
           "status": "partial",
           "values": {
             "eps_ttm": 14.6,
-            "pe": 10.171232,
-            "pb": 1.910066,
+            "pe": 10.445205,
+            "pb": 1.9615157,
             "roe_pct": 29.693002
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:46.814734+08:00",
+              "available_at": "2026-12-21T13:54:02.729507+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:46.814734+08:00",
+              "available_at": "2026-12-21T13:54:02.729507+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:46.814734+08:00",
+              "available_at": "2026-12-21T13:54:02.729507+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:46.814734+08:00",
+              "available_at": "2026-12-21T13:54:02.729507+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -1688,7 +1733,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 144.6,
             "ma20": 156.125,
@@ -1710,7 +1755,12 @@
             "return20_pct": 1.0204081632652962
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -1776,14 +1826,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -1818,31 +1868,31 @@
           "status": "partial",
           "values": {
             "eps_ttm": 112.18,
-            "pe": 14.262792,
-            "pb": 4.972403,
+            "pe": 14.93136,
+            "pb": 5.2054844,
             "roe_pct": 44.749
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:47.509886+08:00",
+              "available_at": "2026-12-21T13:54:03.505917+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:47.509886+08:00",
+              "available_at": "2026-12-21T13:54:03.505917+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:47.509886+08:00",
+              "available_at": "2026-12-21T13:54:03.505917+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:47.509886+08:00",
+              "available_at": "2026-12-21T13:54:03.505917+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -1863,7 +1913,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 1487.0,
             "ma20": 1522.0,
@@ -1885,7 +1935,12 @@
             "return20_pct": 20.75471698113207
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -1951,14 +2006,14 @@
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -1993,31 +2048,31 @@
           "status": "partial",
           "values": {
             "eps_ttm": 16.42,
-            "pe": 32.034103,
-            "pb": 5.4926696,
+            "pe": 33.373936,
+            "pb": 5.722401,
             "roe_pct": 19.899
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:48.189830+08:00",
+              "available_at": "2026-12-21T13:54:04.342896+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:48.189830+08:00",
+              "available_at": "2026-12-21T13:54:04.342896+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:48.189830+08:00",
+              "available_at": "2026-12-21T13:54:04.342896+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:48.189830+08:00",
+              "available_at": "2026-12-21T13:54:04.342896+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -2038,7 +2093,7 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
             "ma5": 507.7,
             "ma20": 528.075,
@@ -2060,7 +2115,12 @@
             "return20_pct": 15.098468271334786
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -2121,537 +2181,14 @@
       "analyses": []
     },
     {
-      "symbol": "6672.TW",
-      "name": "騰輝電子-KY",
+      "symbol": "6691.TW",
+      "name": "洋基工程",
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 17,
-        "required_sessions": 5,
-        "actual_institutional_cost": false,
-        "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
-        "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
-        "limitations": [
-          "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
-          "只用截至分析時間已取得的法人資料；不同市場分開處理",
-          "缺交易日、不足樣本、沒有淨買時不造線；不以此單獨買進"
-        ]
-      },
-      "factors": {
-        "news": {
-          "label": "新聞與公司政策",
-          "status": "partial",
-          "values": {
-            "events": 6,
-            "verified_events": 0
-          },
-          "missing": [],
-          "notes": [
-            "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
-          ]
-        },
-        "social": {
-          "label": "社群關注與情緒",
-          "status": "missing",
-          "values": {},
-          "missing": [
-            "社群來源未授權、未執行或連線失敗；不可填0熱度"
-          ],
-          "sample_scope": true
-        },
-        "fundamental": {
-          "label": "基本・財務・估值",
-          "status": "partial",
-          "values": {
-            "eps_ttm": 11.56,
-            "pe": 31.055363,
-            "pb": 5.4877024,
-            "roe_pct": 21.791
-          },
-          "provenance": {
-            "eps_ttm": {
-              "available_at": "2026-12-21T01:44:48.920946+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "pe": {
-              "available_at": "2026-12-21T01:44:48.920946+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "pb": {
-              "available_at": "2026-12-21T01:44:48.920946+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "roe_pct": {
-              "available_at": "2026-12-21T01:44:48.920946+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "percent"
-            }
-          },
-          "missing": [
-            "revenue_yoy_pct",
-            "ocf"
-          ],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        },
-        "technical": {
-          "label": "K線・技術・量價",
-          "status": "available",
-          "available_at": "2026-12-18T14:30:00+08:00",
-          "quote_date": "2026-12-18",
-          "bar_count": 519,
-          "values": {
-            "ma5": 343.7,
-            "ma20": 386.825,
-            "ma60": 449.075,
-            "close": 359.0,
-            "rsi14": 43.67080341676967,
-            "atr14": 36.75,
-            "volume": 8757501.0,
-            "volume_ratio_previous20": 1.0602665229458357,
-            "macd": -26.299325352246626,
-            "macd_hist": -2.2152954076231985,
-            "macd_new_cross_up": false,
-            "k9": 39.065746904451444,
-            "d9": 28.83706309117771,
-            "kd_new_cross_up": false,
-            "volatility20_pct": 107.6817085370285,
-            "support20": 285.5,
-            "resistance20": 491.5,
-            "return20_pct": 4.208998548621201
-          },
-          "missing": [],
-          "rejected": [],
-          "notes": [
-            "以有效OHLCV計算，不從圖像猜價格。",
-            "量比使用前20筆、不含當日的均量。",
-            "週末與價量結構檢查不等於已取得完整交易日曆認證。"
-          ]
-        },
-        "flow": {
-          "label": "法人・籌碼・流動性",
-          "status": "available",
-          "values": {
-            "foreign_net_shares": -95947.0,
-            "trust_net_shares": 0.0,
-            "dealer_net_shares": -37418.0
-          },
-          "provenance": {
-            "foreign_net_shares": {
-              "available_at": "2026-12-19T02:07:11.704852+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
-              "unit": "shares"
-            },
-            "trust_net_shares": {
-              "available_at": "2026-12-19T02:07:11.704852+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
-              "unit": "shares"
-            },
-            "dealer_net_shares": {
-              "available_at": "2026-12-19T02:07:11.704852+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
-              "unit": "shares"
-            }
-          },
-          "missing": [],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        },
-        "macro_policy": {
-          "label": "總經・產業・法規",
-          "status": "missing",
-          "values": {},
-          "provenance": {},
-          "missing": [
-            "policy_rate_pct",
-            "usd_twd"
-          ],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        }
-      },
-      "analyses": []
-    },
-    {
-      "symbol": "6674.TW",
-      "name": "鋐寶科技",
-      "foreign_defense": {
-        "label": "外資流向支撐代理線（非真實成本）",
-        "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
-        "window_sessions": 20,
-        "matched_sessions": 15,
-        "required_sessions": 5,
-        "actual_institutional_cost": false,
-        "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
-        "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
-        "limitations": [
-          "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
-          "只用截至分析時間已取得的法人資料；不同市場分開處理",
-          "缺交易日、不足樣本、沒有淨買時不造線；不以此單獨買進"
-        ]
-      },
-      "factors": {
-        "news": {
-          "label": "新聞與公司政策",
-          "status": "missing",
-          "values": {
-            "events": 0,
-            "verified_events": 0
-          },
-          "missing": [
-            "沒有時間可核對的新聞"
-          ],
-          "notes": [
-            "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
-          ]
-        },
-        "social": {
-          "label": "社群關注與情緒",
-          "status": "missing",
-          "values": {},
-          "missing": [
-            "社群來源未授權、未執行或連線失敗；不可填0熱度"
-          ],
-          "sample_scope": true
-        },
-        "fundamental": {
-          "label": "基本・財務・估值",
-          "status": "partial",
-          "values": {
-            "eps_ttm": -3.45,
-            "pb": 1.8147746,
-            "roe_pct": -28.956
-          },
-          "provenance": {
-            "eps_ttm": {
-              "available_at": "2026-12-21T01:44:49.515407+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "pb": {
-              "available_at": "2026-12-21T01:44:49.515407+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "roe_pct": {
-              "available_at": "2026-12-21T01:44:49.515407+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "percent"
-            }
-          },
-          "missing": [
-            "revenue_yoy_pct",
-            "ocf",
-            "pe"
-          ],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        },
-        "technical": {
-          "label": "K線・技術・量價",
-          "status": "available",
-          "available_at": "2026-12-18T14:30:00+08:00",
-          "quote_date": "2026-12-18",
-          "bar_count": 519,
-          "values": {
-            "ma5": 18.40999984741211,
-            "ma20": 18.382499980926514,
-            "ma60": 18.330833276112873,
-            "close": 18.399999618530273,
-            "rsi14": 56.88570538214728,
-            "atr14": 0.053571156093052456,
-            "volume": 18000.0,
-            "volume_ratio_previous20": 0.2085105914692525,
-            "macd": 0.040421198586930274,
-            "macd_hist": -0.009624915070293907,
-            "macd_new_cross_up": false,
-            "k9": 61.18898241317147,
-            "d9": 65.08931332328098,
-            "kd_new_cross_up": false,
-            "volatility20_pct": 2.5446962393588484,
-            "support20": 18.350000381469727,
-            "resistance20": 18.450000762939453,
-            "return20_pct": 0.27247540066013265
-          },
-          "missing": [],
-          "rejected": [],
-          "notes": [
-            "以有效OHLCV計算，不從圖像猜價格。",
-            "量比使用前20筆、不含當日的均量。",
-            "週末與價量結構檢查不等於已取得完整交易日曆認證。"
-          ]
-        },
-        "flow": {
-          "label": "法人・籌碼・流動性",
-          "status": "available",
-          "values": {
-            "foreign_net_shares": -2000.0,
-            "trust_net_shares": 0.0,
-            "dealer_net_shares": 1000.0
-          },
-          "provenance": {
-            "foreign_net_shares": {
-              "available_at": "2026-12-19T02:07:11.704852+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
-              "unit": "shares"
-            },
-            "trust_net_shares": {
-              "available_at": "2026-12-19T02:07:11.704852+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
-              "unit": "shares"
-            },
-            "dealer_net_shares": {
-              "available_at": "2026-12-19T02:07:11.704852+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
-              "unit": "shares"
-            }
-          },
-          "missing": [],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        },
-        "macro_policy": {
-          "label": "總經・產業・法規",
-          "status": "missing",
-          "values": {},
-          "provenance": {},
-          "missing": [
-            "policy_rate_pct",
-            "usd_twd"
-          ],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        }
-      },
-      "analyses": []
-    },
-    {
-      "symbol": "6679.TWO",
-      "name": "鈺太",
-      "foreign_defense": {
-        "label": "外資流向支撐代理線（非真實成本）",
-        "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
-        "window_sessions": 20,
-        "matched_sessions": 18,
-        "required_sessions": 5,
-        "actual_institutional_cost": false,
-        "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
-        "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
-        "limitations": [
-          "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
-          "只用截至分析時間已取得的法人資料；不同市場分開處理",
-          "缺交易日、不足樣本、沒有淨買時不造線；不以此單獨買進"
-        ]
-      },
-      "factors": {
-        "news": {
-          "label": "新聞與公司政策",
-          "status": "missing",
-          "values": {
-            "events": 0,
-            "verified_events": 0
-          },
-          "missing": [
-            "沒有時間可核對的新聞"
-          ],
-          "notes": [
-            "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
-          ]
-        },
-        "social": {
-          "label": "社群關注與情緒",
-          "status": "missing",
-          "values": {},
-          "missing": [
-            "社群來源未授權、未執行或連線失敗；不可填0熱度"
-          ],
-          "sample_scope": true
-        },
-        "fundamental": {
-          "label": "基本・財務・估值",
-          "status": "partial",
-          "values": {
-            "eps_ttm": 12.63,
-            "pe": 11.203484,
-            "pb": 1.2411846,
-            "roe_pct": 12.145001
-          },
-          "provenance": {
-            "eps_ttm": {
-              "available_at": "2026-12-21T01:44:50.110905+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "pe": {
-              "available_at": "2026-12-21T01:44:50.110905+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "pb": {
-              "available_at": "2026-12-21T01:44:50.110905+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "roe_pct": {
-              "available_at": "2026-12-21T01:44:50.110905+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "percent"
-            }
-          },
-          "missing": [
-            "revenue_yoy_pct",
-            "ocf"
-          ],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        },
-        "technical": {
-          "label": "K線・技術・量價",
-          "status": "available",
-          "available_at": "2026-12-18T14:30:00+08:00",
-          "quote_date": "2026-12-18",
-          "bar_count": 519,
-          "values": {
-            "ma5": 138.6,
-            "ma20": 145.8,
-            "ma60": 167.975,
-            "close": 141.5,
-            "rsi14": 43.49128785700778,
-            "atr14": 5.964285714285714,
-            "volume": 122000.0,
-            "volume_ratio_previous20": 0.45879158433332035,
-            "macd": -5.633859975891454,
-            "macd_hist": 0.5454166684646884,
-            "macd_new_cross_up": false,
-            "k9": 44.17058271420814,
-            "d9": 32.96915286534179,
-            "kd_new_cross_up": false,
-            "volatility20_pct": 73.1818921925257,
-            "support20": 124.0,
-            "resistance20": 158.0,
-            "return20_pct": 12.749003984063755
-          },
-          "missing": [],
-          "rejected": [],
-          "notes": [
-            "以有效OHLCV計算，不從圖像猜價格。",
-            "量比使用前20筆、不含當日的均量。",
-            "週末與價量結構檢查不等於已取得完整交易日曆認證。"
-          ]
-        },
-        "flow": {
-          "label": "法人・籌碼・流動性",
-          "status": "available",
-          "values": {
-            "foreign_net_shares": 44000.0,
-            "trust_net_shares": 0.0,
-            "dealer_net_shares": 802.0
-          },
-          "provenance": {
-            "foreign_net_shares": {
-              "available_at": "2026-12-19T13:27:36.754751+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
-              "unit": "shares"
-            },
-            "trust_net_shares": {
-              "available_at": "2026-12-19T13:27:36.754751+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
-              "unit": "shares"
-            },
-            "dealer_net_shares": {
-              "available_at": "2026-12-19T13:27:36.754751+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
-              "unit": "shares"
-            }
-          },
-          "missing": [],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        },
-        "macro_policy": {
-          "label": "總經・產業・法規",
-          "status": "missing",
-          "values": {},
-          "provenance": {},
-          "missing": [
-            "policy_rate_pct",
-            "usd_twd"
-          ],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        }
-      },
-      "analyses": []
-    },
-    {
-      "symbol": "6680.TWO",
-      "name": "鑫創電子",
-      "foreign_defense": {
-        "label": "外資流向支撐代理線（非真實成本）",
-        "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
-        "window_sessions": 20,
-        "matched_sessions": 6,
+        "matched_sessions": 16,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
@@ -2667,14 +2204,12 @@
       "factors": {
         "news": {
           "label": "新聞與公司政策",
-          "status": "missing",
+          "status": "partial",
           "values": {
-            "events": 0,
+            "events": 9,
             "verified_events": 0
           },
-          "missing": [
-            "沒有時間可核對的新聞"
-          ],
+          "missing": [],
           "notes": [
             "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
           ]
@@ -2692,32 +2227,32 @@
           "label": "基本・財務・估值",
           "status": "partial",
           "values": {
-            "eps_ttm": 0.95,
-            "pe": 56.315792,
-            "pb": 2.41426,
-            "roe_pct": 4.285
+            "eps_ttm": 37.96,
+            "pe": 15.700738,
+            "pb": 8.620814,
+            "roe_pct": 63.146996
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:50.909409+08:00",
+              "available_at": "2026-12-21T13:54:05.135550+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:50.909409+08:00",
+              "available_at": "2026-12-21T13:54:05.135550+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:50.909409+08:00",
+              "available_at": "2026-12-21T13:54:05.135550+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:50.909409+08:00",
+              "available_at": "2026-12-21T13:54:05.135550+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -2738,29 +2273,34 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 451,
+          "bar_count": 518,
           "values": {
-            "ma5": 52.9,
-            "ma20": 51.82750015258789,
-            "ma60": 52.05416679382324,
-            "close": 53.5,
-            "rsi14": 53.94039402835914,
-            "atr14": 1.6928574698311942,
-            "volume": 1000.0,
-            "volume_ratio_previous20": 0.07496729551733057,
-            "macd": 0.6719499623141232,
-            "macd_hist": 0.1578693758322447,
+            "ma5": 542.8,
+            "ma20": 540.675,
+            "ma60": 609.7833333333333,
+            "close": 549.0,
+            "rsi14": 48.92556973479277,
+            "atr14": 31.428571428571427,
+            "volume": 330169.0,
+            "volume_ratio_previous20": 0.5764825084337252,
+            "macd": -7.229975844816636,
+            "macd_hist": 3.5554520087918977,
             "macd_new_cross_up": false,
-            "k9": 45.15193918041504,
-            "d9": 54.08514933249547,
+            "k9": 37.050435860394366,
+            "d9": 40.70913227237669,
             "kd_new_cross_up": false,
-            "volatility20_pct": 48.614400644416264,
-            "support20": 47.5,
-            "resistance20": 56.400001525878906,
-            "return20_pct": 12.159327346524606
+            "volatility20_pct": 74.1300344209788,
+            "support20": 450.5,
+            "resistance20": 605.0,
+            "return20_pct": 17.684887459807076
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -2771,27 +2311,27 @@
           "label": "法人・籌碼・流動性",
           "status": "available",
           "values": {
-            "foreign_net_shares": -1000.0,
-            "trust_net_shares": 0.0,
-            "dealer_net_shares": 0.0
+            "foreign_net_shares": 7364.0,
+            "trust_net_shares": 352.0,
+            "dealer_net_shares": 4100.0
           },
           "provenance": {
             "foreign_net_shares": {
-              "available_at": "2026-12-09T19:41:54.139749+08:00",
-              "period": "2026-12-09",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
               "unit": "shares"
             },
             "trust_net_shares": {
-              "available_at": "2026-12-09T19:41:54.139749+08:00",
-              "period": "2026-12-09",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
               "unit": "shares"
             },
             "dealer_net_shares": {
-              "available_at": "2026-12-09T19:41:54.139749+08:00",
-              "period": "2026-12-09",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
               "unit": "shares"
             }
           },
@@ -2821,19 +2361,19 @@
       "analyses": []
     },
     {
-      "symbol": "6683.TWO",
-      "name": "雍智科技",
+      "symbol": "6692.TWO",
+      "name": "進能服",
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 18,
+        "matched_sessions": 12,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -2846,7 +2386,7 @@
           "label": "新聞與公司政策",
           "status": "partial",
           "values": {
-            "events": 4,
+            "events": 2,
             "verified_events": 0
           },
           "missing": [],
@@ -2867,200 +2407,25 @@
           "label": "基本・財務・估值",
           "status": "partial",
           "values": {
-            "eps_ttm": 22.91,
-            "pe": 31.427324,
-            "pb": 5.905173,
-            "roe_pct": 21.63
+            "eps_ttm": -1.31,
+            "pb": 1.1828023,
+            "roe_pct": -7.417
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:51.802992+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "pe": {
-              "available_at": "2026-12-21T01:44:51.802992+08:00",
+              "available_at": "2026-12-21T13:54:05.911412+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:51.802992+08:00",
+              "available_at": "2026-12-21T13:54:05.911412+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:51.802992+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "percent"
-            }
-          },
-          "missing": [
-            "revenue_yoy_pct",
-            "ocf"
-          ],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        },
-        "technical": {
-          "label": "K線・技術・量價",
-          "status": "available",
-          "available_at": "2026-12-18T14:30:00+08:00",
-          "quote_date": "2026-12-18",
-          "bar_count": 519,
-          "values": {
-            "ma5": 708.0,
-            "ma20": 746.85,
-            "ma60": 1045.4333333333334,
-            "close": 720.0,
-            "rsi14": 43.367745883761685,
-            "atr14": 73.0,
-            "volume": 561221.0,
-            "volume_ratio_previous20": 1.1507216756111494,
-            "macd": -57.85558473640299,
-            "macd_hist": 10.932316484079678,
-            "macd_new_cross_up": false,
-            "k9": 45.66214075324213,
-            "d9": 36.762871249830965,
-            "kd_new_cross_up": false,
-            "volatility20_pct": 110.92770844233803,
-            "support20": 601.0,
-            "resistance20": 891.0,
-            "return20_pct": 7.946026986506749
-          },
-          "missing": [],
-          "rejected": [],
-          "notes": [
-            "以有效OHLCV計算，不從圖像猜價格。",
-            "量比使用前20筆、不含當日的均量。",
-            "週末與價量結構檢查不等於已取得完整交易日曆認證。"
-          ]
-        },
-        "flow": {
-          "label": "法人・籌碼・流動性",
-          "status": "available",
-          "values": {
-            "foreign_net_shares": -43414.0,
-            "trust_net_shares": 0.0,
-            "dealer_net_shares": -6269.0
-          },
-          "provenance": {
-            "foreign_net_shares": {
-              "available_at": "2026-12-19T13:27:36.754751+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
-              "unit": "shares"
-            },
-            "trust_net_shares": {
-              "available_at": "2026-12-19T13:27:36.754751+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
-              "unit": "shares"
-            },
-            "dealer_net_shares": {
-              "available_at": "2026-12-19T13:27:36.754751+08:00",
-              "period": "2026-12-18",
-              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
-              "unit": "shares"
-            }
-          },
-          "missing": [],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        },
-        "macro_policy": {
-          "label": "總經・產業・法規",
-          "status": "missing",
-          "values": {},
-          "provenance": {},
-          "missing": [
-            "policy_rate_pct",
-            "usd_twd"
-          ],
-          "rejected": [],
-          "notes": [
-            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
-            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
-          ]
-        }
-      },
-      "analyses": []
-    },
-    {
-      "symbol": "6684.TWO",
-      "name": "安格",
-      "foreign_defense": {
-        "label": "外資流向支撐代理線（非真實成本）",
-        "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
-        "window_sessions": 20,
-        "matched_sessions": 18,
-        "required_sessions": 5,
-        "actual_institutional_cost": false,
-        "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
-        "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
-        "limitations": [
-          "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
-          "只用截至分析時間已取得的法人資料；不同市場分開處理",
-          "缺交易日、不足樣本、沒有淨買時不造線；不以此單獨買進"
-        ]
-      },
-      "factors": {
-        "news": {
-          "label": "新聞與公司政策",
-          "status": "partial",
-          "values": {
-            "events": 7,
-            "verified_events": 0
-          },
-          "missing": [],
-          "notes": [
-            "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
-          ]
-        },
-        "social": {
-          "label": "社群關注與情緒",
-          "status": "missing",
-          "values": {},
-          "missing": [
-            "社群來源未授權、未執行或連線失敗；不可填0熱度"
-          ],
-          "sample_scope": true
-        },
-        "fundamental": {
-          "label": "基本・財務・估值",
-          "status": "partial",
-          "values": {
-            "eps_ttm": -1.89,
-            "pb": 1.0009059,
-            "roe_pct": -5.559
-          },
-          "provenance": {
-            "eps_ttm": {
-              "available_at": "2026-12-21T01:44:52.392773+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "pb": {
-              "available_at": "2026-12-21T01:44:52.392773+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "roe_pct": {
-              "available_at": "2026-12-21T01:44:52.392773+08:00",
+              "available_at": "2026-12-21T13:54:05.911412+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -3082,29 +2447,34 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 510,
           "values": {
-            "ma5": 33.75,
-            "ma20": 34.47500019073486,
-            "ma60": 41.5400000890096,
-            "close": 34.25,
-            "rsi14": 43.07145480986013,
-            "atr14": 1.8035711560930525,
-            "volume": 49035.0,
-            "volume_ratio_previous20": 0.8486948514935455,
-            "macd": -1.6546743284044751,
-            "macd_hist": 0.3619066907314119,
+            "ma5": 19.269999694824218,
+            "ma20": 19.524999713897706,
+            "ma60": 21.34916655222575,
+            "close": 19.450000762939453,
+            "rsi14": 45.0109495009566,
+            "atr14": 0.6357142584664481,
+            "volume": 14000.0,
+            "volume_ratio_previous20": 1.3746176844565106,
+            "macd": -0.5059552809757228,
+            "macd_hist": 0.09872452793371633,
             "macd_new_cross_up": false,
-            "k9": 53.58073160180322,
-            "d9": 37.56134906615203,
+            "k9": 62.66047233803533,
+            "d9": 53.342558384629726,
             "kd_new_cross_up": false,
-            "volatility20_pct": 62.74269524187469,
-            "support20": 30.049999237060547,
-            "resistance20": 38.150001525878906,
-            "return20_pct": 1.3313632340146375
+            "volatility20_pct": 44.23096810755869,
+            "support20": 18.149999618530273,
+            "resistance20": 21.0,
+            "return20_pct": -7.819903263979667
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -3115,9 +2485,9 @@
           "label": "法人・籌碼・流動性",
           "status": "available",
           "values": {
-            "foreign_net_shares": 7000.0,
+            "foreign_net_shares": 4000.0,
             "trust_net_shares": 0.0,
-            "dealer_net_shares": -289.0
+            "dealer_net_shares": 143.0
           },
           "provenance": {
             "foreign_net_shares": {
@@ -3165,19 +2535,199 @@
       "analyses": []
     },
     {
-      "symbol": "6689.TW",
-      "name": "伊雲谷",
+      "symbol": "6693.TWO",
+      "name": "廣閎科",
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
         "matched_sessions": 17,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
+        "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
+        "limitations": [
+          "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
+          "只用截至分析時間已取得的法人資料；不同市場分開處理",
+          "缺交易日、不足樣本、沒有淨買時不造線；不以此單獨買進"
+        ]
+      },
+      "factors": {
+        "news": {
+          "label": "新聞與公司政策",
+          "status": "partial",
+          "values": {
+            "events": 3,
+            "verified_events": 0
+          },
+          "missing": [],
+          "notes": [
+            "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
+          ]
+        },
+        "social": {
+          "label": "社群關注與情緒",
+          "status": "missing",
+          "values": {},
+          "missing": [
+            "社群來源未授權、未執行或連線失敗；不可填0熱度"
+          ],
+          "sample_scope": true
+        },
+        "fundamental": {
+          "label": "基本・財務・估值",
+          "status": "partial",
+          "values": {
+            "eps_ttm": 7.01,
+            "pe": 12.1398,
+            "pb": 2.6616206,
+            "roe_pct": 27.643
+          },
+          "provenance": {
+            "eps_ttm": {
+              "available_at": "2026-12-21T13:54:06.584185+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "pe": {
+              "available_at": "2026-12-21T13:54:06.584185+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "pb": {
+              "available_at": "2026-12-21T13:54:06.584185+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "roe_pct": {
+              "available_at": "2026-12-21T13:54:06.584185+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "percent"
+            }
+          },
+          "missing": [
+            "revenue_yoy_pct",
+            "ocf"
+          ],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        },
+        "technical": {
+          "label": "K線・技術・量價",
+          "status": "available",
+          "available_at": "2026-12-18T14:30:00+08:00",
+          "quote_date": "2026-12-18",
+          "bar_count": 518,
+          "values": {
+            "ma5": 82.34000091552734,
+            "ma20": 97.13000030517578,
+            "ma60": 142.24500007629393,
+            "close": 83.30000305175781,
+            "rsi14": 33.79063248963594,
+            "atr14": 7.735713413783482,
+            "volume": 407000.0,
+            "volume_ratio_previous20": 0.7121242833593265,
+            "macd": -13.105225936586251,
+            "macd_hist": 0.2557824229632022,
+            "macd_new_cross_up": true,
+            "k9": 26.861246192102136,
+            "d9": 20.123573476276107,
+            "kd_new_cross_up": false,
+            "volatility20_pct": 89.72413855319428,
+            "support20": 73.4000015258789,
+            "resistance20": 120.5,
+            "return20_pct": -11.477147287450219
+          },
+          "missing": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
+          "notes": [
+            "以有效OHLCV計算，不從圖像猜價格。",
+            "量比使用前20筆、不含當日的均量。",
+            "週末與價量結構檢查不等於已取得完整交易日曆認證。"
+          ]
+        },
+        "flow": {
+          "label": "法人・籌碼・流動性",
+          "status": "available",
+          "values": {
+            "foreign_net_shares": -8290.0,
+            "trust_net_shares": 0.0,
+            "dealer_net_shares": -1751.0
+          },
+          "provenance": {
+            "foreign_net_shares": {
+              "available_at": "2026-12-19T13:27:36.754751+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "unit": "shares"
+            },
+            "trust_net_shares": {
+              "available_at": "2026-12-19T13:27:36.754751+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "unit": "shares"
+            },
+            "dealer_net_shares": {
+              "available_at": "2026-12-19T13:27:36.754751+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "unit": "shares"
+            }
+          },
+          "missing": [],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        },
+        "macro_policy": {
+          "label": "總經・產業・法規",
+          "status": "missing",
+          "values": {},
+          "provenance": {},
+          "missing": [
+            "policy_rate_pct",
+            "usd_twd"
+          ],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        }
+      },
+      "analyses": []
+    },
+    {
+      "symbol": "6695.TW",
+      "name": "芯鼎",
+      "foreign_defense": {
+        "label": "外資流向支撐代理線（非真實成本）",
+        "method_version": "net-buy-typical-price-v1",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
+        "window_sessions": 20,
+        "matched_sessions": 16,
+        "required_sessions": 5,
+        "actual_institutional_cost": false,
+        "value": null,
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -3211,32 +2761,25 @@
           "label": "基本・財務・估值",
           "status": "partial",
           "values": {
-            "eps_ttm": 2.12,
-            "pe": 29.811323,
-            "pb": 1.4797472,
-            "roe_pct": 4.5819998
+            "eps_ttm": -1.83,
+            "pb": 2.7129242,
+            "roe_pct": -11.146
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:53.019045+08:00",
-              "period": "provider-current-observed; not original filing period",
-              "source": "Yahoo Finance（需以公司公告複核）",
-              "unit": "provider-native"
-            },
-            "pe": {
-              "available_at": "2026-12-21T01:44:53.019045+08:00",
+              "available_at": "2026-12-21T13:54:07.212952+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:53.019045+08:00",
+              "available_at": "2026-12-21T13:54:07.212952+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:53.019045+08:00",
+              "available_at": "2026-12-21T13:54:07.212952+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -3244,7 +2787,8 @@
           },
           "missing": [
             "revenue_yoy_pct",
-            "ocf"
+            "ocf",
+            "pe"
           ],
           "rejected": [],
           "notes": [
@@ -3257,29 +2801,34 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 518,
           "values": {
-            "ma5": 60.63999938964844,
-            "ma20": 61.85999946594238,
-            "ma60": 66.88166656494141,
-            "close": 63.20000076293945,
-            "rsi14": 48.95401065259309,
-            "atr14": 5.45714351109096,
-            "volume": 1174353.0,
-            "volume_ratio_previous20": 0.8057264855962222,
-            "macd": -1.8743474697208526,
-            "macd_hist": 0.15864578443657784,
+            "ma5": 43.65,
+            "ma20": 44.819999885559085,
+            "ma60": 48.820833396911624,
+            "close": 44.95000076293945,
+            "rsi14": 47.78260307321279,
+            "atr14": 2.6999999455043246,
+            "volume": 335010.0,
+            "volume_ratio_previous20": 0.9361195704764524,
+            "macd": -0.990461218609866,
+            "macd_hist": 0.00043200974411117254,
             "macd_new_cross_up": true,
-            "k9": 40.99203493204374,
-            "d9": 31.03385803463376,
+            "k9": 41.53165374705314,
+            "d9": 34.401951230740366,
             "kd_new_cross_up": false,
-            "volatility20_pct": 83.91281722479728,
-            "support20": 55.0,
-            "resistance20": 74.69999694824219,
-            "return20_pct": 5.333334604899087
+            "volatility20_pct": 68.26075463601488,
+            "support20": 39.79999923706055,
+            "resistance20": 51.5,
+            "return20_pct": 8.969698819247164
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -3290,7 +2839,7 @@
           "label": "法人・籌碼・流動性",
           "status": "available",
           "values": {
-            "foreign_net_shares": -27415.0,
+            "foreign_net_shares": 72160.0,
             "trust_net_shares": 0.0,
             "dealer_net_shares": 2000.0
           },
@@ -3340,19 +2889,19 @@
       "analyses": []
     },
     {
-      "symbol": "6690.TWO",
-      "name": "安碁資訊",
+      "symbol": "6697.TWO",
+      "name": "東捷資訊",
       "foreign_defense": {
         "label": "外資流向支撐代理線（非真實成本）",
         "method_version": "net-buy-typical-price-v1",
-        "cutoff": "2026-12-21T01:45:59.366456+08:00",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
         "window_sessions": 20,
-        "matched_sessions": 18,
+        "matched_sessions": 17,
         "required_sessions": 5,
         "actual_institutional_cost": false,
         "value": null,
-        "alert": "窗口法人資料不連續，先補齊再估計",
-        "status": "partial",
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
         "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
         "limitations": [
           "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
@@ -3365,7 +2914,7 @@
           "label": "新聞與公司政策",
           "status": "partial",
           "values": {
-            "events": 8,
+            "events": 7,
             "verified_events": 0
           },
           "missing": [],
@@ -3386,32 +2935,32 @@
           "label": "基本・財務・估值",
           "status": "partial",
           "values": {
-            "eps_ttm": 11.19,
-            "pe": 29.758715,
-            "pb": 3.206764,
-            "roe_pct": 11.0
+            "eps_ttm": 2.98,
+            "pe": 24.932886,
+            "pb": 3.2706785,
+            "roe_pct": 13.377
           },
           "provenance": {
             "eps_ttm": {
-              "available_at": "2026-12-21T01:44:53.623064+08:00",
+              "available_at": "2026-12-21T13:54:07.913192+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pe": {
-              "available_at": "2026-12-21T01:44:53.623064+08:00",
+              "available_at": "2026-12-21T13:54:07.913192+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "pb": {
-              "available_at": "2026-12-21T01:44:53.623064+08:00",
+              "available_at": "2026-12-21T13:54:07.913192+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "provider-native"
             },
             "roe_pct": {
-              "available_at": "2026-12-21T01:44:53.623064+08:00",
+              "available_at": "2026-12-21T13:54:07.913192+08:00",
               "period": "provider-current-observed; not original filing period",
               "source": "Yahoo Finance（需以公司公告複核）",
               "unit": "percent"
@@ -3432,29 +2981,34 @@
           "status": "available",
           "available_at": "2026-12-18T14:30:00+08:00",
           "quote_date": "2026-12-18",
-          "bar_count": 519,
+          "bar_count": 513,
           "values": {
-            "ma5": 333.6,
-            "ma20": 268.575,
-            "ma60": 213.43333333333334,
-            "close": 333.0,
-            "rsi14": 65.44484717053365,
-            "atr14": 32.07142857142857,
-            "volume": 8343403.0,
-            "volume_ratio_previous20": 3.0965320720074647,
-            "macd": 36.93015833790258,
-            "macd_hist": 5.553361820178672,
+            "ma5": 64.69999923706055,
+            "ma20": 58.65499973297119,
+            "ma60": 54.10500005086263,
+            "close": 67.5999984741211,
+            "rsi14": 57.294045404770166,
+            "atr14": 6.457142148699079,
+            "volume": 10617338.0,
+            "volume_ratio_previous20": 3.1680217880871253,
+            "macd": 1.8674720778701612,
+            "macd_hist": 0.8447451542342159,
             "macd_new_cross_up": false,
-            "k9": 72.9551520421326,
-            "d9": 79.43440912240064,
+            "k9": 64.12270702585437,
+            "d9": 53.720019087617956,
             "kd_new_cross_up": false,
-            "volatility20_pct": 99.42800820572066,
-            "support20": 172.5,
-            "resistance20": 366.5,
-            "return20_pct": 78.07486631016043
+            "volatility20_pct": 118.40721062957698,
+            "support20": 47.70000076293945,
+            "resistance20": 77.0999984741211,
+            "return20_pct": 14.576268600205244
           },
           "missing": [],
-          "rejected": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
           "notes": [
             "以有效OHLCV計算，不從圖像猜價格。",
             "量比使用前20筆、不含當日的均量。",
@@ -3465,9 +3019,9 @@
           "label": "法人・籌碼・流動性",
           "status": "available",
           "values": {
-            "foreign_net_shares": -514012.0,
+            "foreign_net_shares": -467380.0,
             "trust_net_shares": 0.0,
-            "dealer_net_shares": 18899.0
+            "dealer_net_shares": 54620.0
           },
           "provenance": {
             "foreign_net_shares": {
@@ -3486,6 +3040,534 @@
               "available_at": "2026-12-19T13:27:36.754751+08:00",
               "period": "2026-12-18",
               "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "unit": "shares"
+            }
+          },
+          "missing": [],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        },
+        "macro_policy": {
+          "label": "總經・產業・法規",
+          "status": "missing",
+          "values": {},
+          "provenance": {},
+          "missing": [
+            "policy_rate_pct",
+            "usd_twd"
+          ],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        }
+      },
+      "analyses": []
+    },
+    {
+      "symbol": "6698.TW",
+      "name": "旭暉應材",
+      "foreign_defense": {
+        "label": "外資流向支撐代理線（非真實成本）",
+        "method_version": "net-buy-typical-price-v1",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
+        "window_sessions": 20,
+        "matched_sessions": 16,
+        "required_sessions": 5,
+        "actual_institutional_cost": false,
+        "value": null,
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
+        "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
+        "limitations": [
+          "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
+          "只用截至分析時間已取得的法人資料；不同市場分開處理",
+          "缺交易日、不足樣本、沒有淨買時不造線；不以此單獨買進"
+        ]
+      },
+      "factors": {
+        "news": {
+          "label": "新聞與公司政策",
+          "status": "partial",
+          "values": {
+            "events": 1,
+            "verified_events": 0
+          },
+          "missing": [],
+          "notes": [
+            "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
+          ]
+        },
+        "social": {
+          "label": "社群關注與情緒",
+          "status": "missing",
+          "values": {},
+          "missing": [
+            "社群來源未授權、未執行或連線失敗；不可填0熱度"
+          ],
+          "sample_scope": true
+        },
+        "fundamental": {
+          "label": "基本・財務・估值",
+          "status": "partial",
+          "values": {
+            "eps_ttm": -2.16,
+            "pb": 1.7180506,
+            "roe_pct": -8.207
+          },
+          "provenance": {
+            "eps_ttm": {
+              "available_at": "2026-12-21T13:54:08.670397+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "pb": {
+              "available_at": "2026-12-21T13:54:08.670397+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "roe_pct": {
+              "available_at": "2026-12-21T13:54:08.670397+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "percent"
+            }
+          },
+          "missing": [
+            "revenue_yoy_pct",
+            "ocf",
+            "pe"
+          ],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        },
+        "technical": {
+          "label": "K線・技術・量價",
+          "status": "available",
+          "available_at": "2026-12-18T14:30:00+08:00",
+          "quote_date": "2026-12-18",
+          "bar_count": 518,
+          "values": {
+            "ma5": 27.129999923706055,
+            "ma20": 27.149999809265136,
+            "ma60": 29.275833288828533,
+            "close": 27.350000381469727,
+            "rsi14": 47.65288157807513,
+            "atr14": 1.1928574698311942,
+            "volume": 55018.0,
+            "volume_ratio_previous20": 0.5559679038631675,
+            "macd": -0.36752336296992283,
+            "macd_hist": 0.09430964677030895,
+            "macd_new_cross_up": false,
+            "k9": 57.02578893793016,
+            "d9": 56.09788486411624,
+            "kd_new_cross_up": true,
+            "volatility20_pct": 53.869551062068254,
+            "support20": 23.850000381469727,
+            "resistance20": 28.75,
+            "return20_pct": 12.551445432794694
+          },
+          "missing": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
+          "notes": [
+            "以有效OHLCV計算，不從圖像猜價格。",
+            "量比使用前20筆、不含當日的均量。",
+            "週末與價量結構檢查不等於已取得完整交易日曆認證。"
+          ]
+        },
+        "flow": {
+          "label": "法人・籌碼・流動性",
+          "status": "available",
+          "values": {
+            "foreign_net_shares": -1000.0,
+            "trust_net_shares": 0.0,
+            "dealer_net_shares": 2000.0
+          },
+          "provenance": {
+            "foreign_net_shares": {
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
+              "unit": "shares"
+            },
+            "trust_net_shares": {
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
+              "unit": "shares"
+            },
+            "dealer_net_shares": {
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
+              "unit": "shares"
+            }
+          },
+          "missing": [],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        },
+        "macro_policy": {
+          "label": "總經・產業・法規",
+          "status": "missing",
+          "values": {},
+          "provenance": {},
+          "missing": [
+            "policy_rate_pct",
+            "usd_twd"
+          ],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        }
+      },
+      "analyses": []
+    },
+    {
+      "symbol": "6703.TWO",
+      "name": "軒郁",
+      "foreign_defense": {
+        "label": "外資流向支撐代理線（非真實成本）",
+        "method_version": "net-buy-typical-price-v1",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
+        "window_sessions": 20,
+        "matched_sessions": 17,
+        "required_sessions": 5,
+        "actual_institutional_cost": false,
+        "value": null,
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
+        "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
+        "limitations": [
+          "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
+          "只用截至分析時間已取得的法人資料；不同市場分開處理",
+          "缺交易日、不足樣本、沒有淨買時不造線；不以此單獨買進"
+        ]
+      },
+      "factors": {
+        "news": {
+          "label": "新聞與公司政策",
+          "status": "partial",
+          "values": {
+            "events": 2,
+            "verified_events": 0
+          },
+          "missing": [],
+          "notes": [
+            "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
+          ]
+        },
+        "social": {
+          "label": "社群關注與情緒",
+          "status": "missing",
+          "values": {},
+          "missing": [
+            "社群來源未授權、未執行或連線失敗；不可填0熱度"
+          ],
+          "sample_scope": true
+        },
+        "fundamental": {
+          "label": "基本・財務・估值",
+          "status": "partial",
+          "values": {
+            "eps_ttm": 9.49,
+            "pe": 10.221286,
+            "pb": 2.5419953,
+            "roe_pct": 26.582
+          },
+          "provenance": {
+            "eps_ttm": {
+              "available_at": "2026-12-21T13:54:09.347421+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "pe": {
+              "available_at": "2026-12-21T13:54:09.347421+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "pb": {
+              "available_at": "2026-12-21T13:54:09.347421+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "roe_pct": {
+              "available_at": "2026-12-21T13:54:09.347421+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "percent"
+            }
+          },
+          "missing": [
+            "revenue_yoy_pct",
+            "ocf"
+          ],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        },
+        "technical": {
+          "label": "K線・技術・量價",
+          "status": "available",
+          "available_at": "2026-12-18T14:30:00+08:00",
+          "quote_date": "2026-12-18",
+          "bar_count": 518,
+          "values": {
+            "ma5": 95.9999984741211,
+            "ma20": 95.13499908447265,
+            "ma60": 96.56499964396158,
+            "close": 96.69999694824219,
+            "rsi14": 54.125207821488466,
+            "atr14": 2.6499998910086497,
+            "volume": 13002.0,
+            "volume_ratio_previous20": 0.20930372946020018,
+            "macd": 0.37942555108777754,
+            "macd_hist": 0.18580789589288305,
+            "macd_new_cross_up": false,
+            "k9": 45.01457519511974,
+            "d9": 45.955263644644425,
+            "kd_new_cross_up": false,
+            "volatility20_pct": 23.241451732544725,
+            "support20": 89.30000305175781,
+            "resistance20": 100.5,
+            "return20_pct": 6.8508253571736955
+          },
+          "missing": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
+          "notes": [
+            "以有效OHLCV計算，不從圖像猜價格。",
+            "量比使用前20筆、不含當日的均量。",
+            "週末與價量結構檢查不等於已取得完整交易日曆認證。"
+          ]
+        },
+        "flow": {
+          "label": "法人・籌碼・流動性",
+          "status": "available",
+          "values": {
+            "foreign_net_shares": 2000.0,
+            "trust_net_shares": 0.0,
+            "dealer_net_shares": -2000.0
+          },
+          "provenance": {
+            "foreign_net_shares": {
+              "available_at": "2026-12-19T13:27:36.754751+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "unit": "shares"
+            },
+            "trust_net_shares": {
+              "available_at": "2026-12-19T13:27:36.754751+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "unit": "shares"
+            },
+            "dealer_net_shares": {
+              "available_at": "2026-12-19T13:27:36.754751+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+              "unit": "shares"
+            }
+          },
+          "missing": [],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        },
+        "macro_policy": {
+          "label": "總經・產業・法規",
+          "status": "missing",
+          "values": {},
+          "provenance": {},
+          "missing": [
+            "policy_rate_pct",
+            "usd_twd"
+          ],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        }
+      },
+      "analyses": []
+    },
+    {
+      "symbol": "6706.TW",
+      "name": "惠特",
+      "foreign_defense": {
+        "label": "外資流向支撐代理線（非真實成本）",
+        "method_version": "net-buy-typical-price-v1",
+        "cutoff": "2026-12-21T13:54:41.833554+08:00",
+        "window_sessions": 20,
+        "matched_sessions": 16,
+        "required_sessions": 5,
+        "actual_institutional_cost": false,
+        "value": null,
+        "alert": "最新交易日法人資料尚缺",
+        "status": "stale",
+        "formula": "Σ[當日典型價×max(外資淨買股數,0)] / Σmax(外資淨買股數,0)",
+        "limitations": [
+          "不含外資實際成交價與存量部位，不是外資真實成本或保證支撐",
+          "只用截至分析時間已取得的法人資料；不同市場分開處理",
+          "缺交易日、不足樣本、沒有淨買時不造線；不以此單獨買進"
+        ]
+      },
+      "factors": {
+        "news": {
+          "label": "新聞與公司政策",
+          "status": "partial",
+          "values": {
+            "events": 14,
+            "verified_events": 0
+          },
+          "missing": [],
+          "notes": [
+            "標題、公司公告與社群傳聞分層；公司政策記錄承諾、時程、資本支出及里程碑。"
+          ]
+        },
+        "social": {
+          "label": "社群關注與情緒",
+          "status": "missing",
+          "values": {},
+          "missing": [
+            "社群來源未授權、未執行或連線失敗；不可填0熱度"
+          ],
+          "sample_scope": true
+        },
+        "fundamental": {
+          "label": "基本・財務・估值",
+          "status": "partial",
+          "values": {
+            "eps_ttm": -3.31,
+            "pb": 1.9286546,
+            "roe_pct": -6.895
+          },
+          "provenance": {
+            "eps_ttm": {
+              "available_at": "2026-12-21T13:54:10.029033+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "pb": {
+              "available_at": "2026-12-21T13:54:10.029033+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "provider-native"
+            },
+            "roe_pct": {
+              "available_at": "2026-12-21T13:54:10.029033+08:00",
+              "period": "provider-current-observed; not original filing period",
+              "source": "Yahoo Finance（需以公司公告複核）",
+              "unit": "percent"
+            }
+          },
+          "missing": [
+            "revenue_yoy_pct",
+            "ocf",
+            "pe"
+          ],
+          "rejected": [],
+          "notes": [
+            "必須以首次可用／公布日期入列，不以財報季度末冒充公開日。",
+            "資料缺值不填成中性分；金融業不硬套製造業毛利率。"
+          ]
+        },
+        "technical": {
+          "label": "K線・技術・量價",
+          "status": "available",
+          "available_at": "2026-12-18T14:30:00+08:00",
+          "quote_date": "2026-12-18",
+          "bar_count": 518,
+          "values": {
+            "ma5": 88.77999877929688,
+            "ma20": 94.46499938964844,
+            "ma60": 120.92499974568685,
+            "close": 86.5999984741211,
+            "rsi14": 39.50853545376152,
+            "atr14": 7.828571319580078,
+            "volume": 1863211.0,
+            "volume_ratio_previous20": 1.8034731171617573,
+            "macd": -6.466216508169097,
+            "macd_hist": 0.10032929832179782,
+            "macd_new_cross_up": false,
+            "k9": 28.96724432291054,
+            "d9": 30.4232784685306,
+            "kd_new_cross_up": false,
+            "volatility20_pct": 92.64845421468266,
+            "support20": 79.80000305175781,
+            "resistance20": 108.5,
+            "return20_pct": -1.0285731724330338
+          },
+          "missing": [],
+          "rejected": [
+            {
+              "date": "2026-12-21",
+              "reason": "future/unclosed bar"
+            }
+          ],
+          "notes": [
+            "以有效OHLCV計算，不從圖像猜價格。",
+            "量比使用前20筆、不含當日的均量。",
+            "週末與價量結構檢查不等於已取得完整交易日曆認證。"
+          ]
+        },
+        "flow": {
+          "label": "法人・籌碼・流動性",
+          "status": "available",
+          "values": {
+            "foreign_net_shares": -85407.0,
+            "trust_net_shares": -544000.0,
+            "dealer_net_shares": -14467.0
+          },
+          "provenance": {
+            "foreign_net_shares": {
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
+              "unit": "shares"
+            },
+            "trust_net_shares": {
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
+              "unit": "shares"
+            },
+            "dealer_net_shares": {
+              "available_at": "2026-12-19T02:07:11.704852+08:00",
+              "period": "2026-12-18",
+              "source": "https://www.twse.com.tw/rwd/zh/fund/T86",
               "unit": "shares"
             }
           },
